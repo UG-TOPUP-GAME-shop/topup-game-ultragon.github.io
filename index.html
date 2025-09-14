@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOKO ULTRAGON SHOP - TOP UP GAME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #333;
+            --background-color: #f0f2f5;
+            --card-color: #fff;
+            --text-color: #555;
+            --border-color: #ddd;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background-color: var(--card-color);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        header h2 {
+            font-size: 1.2em;
+            color: var(--secondary-color);
+            margin: 5px 0 0;
+        }
+
+        header p {
+            color: var(--text-color);
+            margin-top: 10px;
+        }
+
+        .step-section {
+            display: none;
+            text-align: left;
+        }
+        
+        .step-section.active {
+            display: block;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .game-selection {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .game-card {
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            width: 45%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+
+        .game-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .input-group input {
+            width: 95%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+        }
+
+        .option-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .option-list li {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .option-list li:hover {
+            background-color: #e9ecef;
+        }
+
+        .option-list li.selected {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .payment-qr {
+            max-width: 250px;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+        }
+        
+        .message-box {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-left: 5px solid var(--primary-color);
+            margin-top: 20px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .summary {
+            background-color: #e9f5ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        
+        .btn-action:hover {
+            background-color: #43a047;
+            transform: translateY(-2px);
+        }
+        
+        /* Media Queries untuk responsif */
+        @media (max-width: 500px) {
+            .container {
+                padding: 15px;
+                margin: 10px;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+            .game-selection {
+                flex-direction: column;
+            }
+            .game-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>TOKO ULTRAGON SHOP</h1>
+            <h2>TOP UP GAME</h2>
+            <p>Melayani jasa top up diamond game Mobile Legends dan Free Fire dengan harga bersaing dan proses cepat!</p>
+        </header>
+
+        <div id="step-1" class="step-section active">
+            <h3>Pilih Game Anda</h3>
+            <div class="game-selection">
+                <div class="game-card" onclick="selectGame('mlbb')">
+                    <img src="https://logodix.com/logo/1885822.png" alt="Logo Mobile Legends">
+                    <p>Mobile Legends</p>
+                </div>
+                <div class="game-card" onclick="selectGame('ff')">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/91/Garena_Free_Fire_logo.svg/1200px-Garena_Free_Fire_logo.svg.png" alt="Logo Free Fire">
+                    <p>Free Fire</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="step-2" class="step-section">
+            <h3 id="game-title"></h3>
+            <div id="user-info">
+                </div>
+            <h4>Pilih Nominal Diamond</h4>
+            <ul class="option-list" id="diamond-list">
+                </ul>
+        </div>
+        
+        <div id="step-3" class="step-section">
+            <h3>Pilih Metode Pembayaran</h3>
+            <div class="summary">
+                <p>Anda akan membeli: <span id="summary-text"></span></p>
+            </div>
+            <ul class="option-list" id="payment-list">
+                <li data-payment-method="whatsapp">WhatsApp</li>
+                <li data-payment-method="dana">Dana</li>
+                <li data-payment-method="qris">QRIS</li>
+            </ul>
+            <div id="payment-details">
+                </div>
+            <div class="message-box" id="payment-message">
+                <p>Kalau sudah bayar, silahkan screenshot nominal diamond dan bukti TF ke WhatsApp ini: 085664925502</p>
+            </div>
+            <button class="btn-action" onclick="finishOrder()">Beli Sekarang!</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedGame = '';
+        let selectedDiamond = {};
+        let selectedPayment = '';
+
+        const games = {
+            'mlbb': {
+                name: 'Mobile Legends',
+                inputs: [
+                    { id: 'mlbb-id', label: 'User ID MLBB', placeholder: 'Contoh: 12345678' },
+                    { id: 'mlbb-zone', label: 'Zone ID MLBB', placeholder: 'Contoh: 1234' }
+                ],
+                diamonds: [
+                    { dm: 3, price: '1.171' }, { dm: 12, price: '3.323' },
+                    { dm: 19, price: '5.223' }, { dm: 28, price: '7.600' },
+                    { dm: 59, price: '15.200' }, { dm: 85, price: '21.850' },
+                    { dm: 170, price: '43.700' }, { dm: 240, price: '61.750' },
+                    { dm: 296, price: '76.000' }, { dm: 408, price: '104.500' },
+                    { dm: 568, price: '142.500' }, { dm: 875, price: '218.500' },
+                    { dm: 2010, price: '475.000' }, { dm: 4830, price: '1.140.000' },
+                    { dm: 'Weekly Diamond Pass', price: '27.550' },
+                    { dm: 'Twilight Pass', price: '150.000' }
+                ]
+            },
+            'ff': {
+                name: 'Free Fire',
+                inputs: [
+                    { id: 'ff-id', label: 'User ID FF', placeholder: 'Contoh: 123456789' }
+                ],
+                diamonds: [
+                    { dm: 5, price: '901' }, { dm: 12, price: '1.802' },
+                    { dm: 50, price: '7.207' }, { dm: 70, price: '9.009' },
+                    { dm: 140, price: '18.018' }, { dm: 355, price: '45.045' },
+                    { dm: 720, price: '90.090' }, { dm: 1450, price: '180.180' },
+                    { dm: 2180, price: '270.270' }, { dm: 3640, price: '450.450' },
+                    { dm: 7290, price: '900.901' }
+                ]
+            }
+        };
+
+        const paymentDetails = {
+            'whatsapp': {
+                name: 'WhatsApp',
+                details: 'Nomor WhatsApp: 085664925502'
+            },
+            'dana': {
+                name: 'Dana',
+                details: 'Nomor Dana: 0838-2397-6079'
+            },
+            'qris': {
+                name: 'QRIS',
+                details: 'Silahkan scan QRIS di bawah ini:',
+                image: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAQMAAABoM5IAAAABhmlDQ1BJQ0MgcHJvZmlsZQAAKJF9kT1Iw1AUhV8b1jZpT+kLpUaFBjYQCzEpYppQUwclR+cQZJt0KQp9mHhCcbBQoBwceXp0tLq4utUj/wT/C10kl32Jg0uLOHfeve4/3/kDYmKj+rP625iQj1tU76W3GgY1zR4fQo69G2bWn1xM+rP6y/xK+qS4+I/z+F6JdYp/jXz2JtMhQeM2g3y5z04TFUz+uW+yW0n29kKj/4wP+X3/x16y+jI67G/9jP9g80+2w2Nl66Bf666bN8v6f4/B4sXg+Y+Ff83hI8L/1/w2E8f/l/EHz+F5n7z+Jvj+F8/f/j/Dfw2X/s/hD9g/1/w3d97/N/z/D3j+D/z+FvD/g/sH3/A8A4L/+d/6/0f//eP8H//+APx/gP/94F+A7f+APgDfD8wW0H8A2L4A8B3gC8QW5zM9hO7gXj/A8y+8B+E/r2C2D/t7C9wA/29hR8/e3/3/5/x3/A9x/Af+/gH+B9/+A/wP7/4C/gH//wD8A4L8A/H+g8wA2fQH+AN8B6hZ+cDM6D+APn//P8T4KxJifg4hYj/Q9+A4Jz3z+g8E4Z6P8c/x/k8xR+IuH+J+M+AP5x6fM9D/l9//t0/x/8f4P8f8L/g/+f/v+B/D+g78B+A7z/hD8B339gH/Bf/P8D/A//n//+wP//AA8A/w8wEABsAD976c6NqgAAAAlwSFlzAAABMQAAATEB2G2oQAAAAAd0SU1FB9sIBAoAAAD7SURBVHja7dHBCgIxEEJRsYq+l14+1lB0I8s3o31gV4tJv5kG4B8Jv5mR/y98M56Z8c/s90p4Z8b/2W+EaN/z428o8Wf8+F99wO/B438d+P8FfM8B/39A/x/M0j9v2/2a4Tf5L/H/yJ6h4f+2vE/g+1/D8b+Gf+T4L7P//v5D+G/mX2a/Tfxf2/8B/zD7L/J/zf/DfwD//zC/2X8B/yP/h/8B/z/g/2V8B/w/+P/B/z+E/6//E/n/Y/6f/Dfw/+F/hTfB/wL++8P/DP/jwwA/M2H4L8AAAAABJRU5ErkJggg=='
+            }
+        };
+
+        function selectGame(game) {
+            selectedGame = game;
+            document.getElementById('game-title').innerText = games[game].name;
+            showStep('step-2');
+            renderUserInputs();
+            renderDiamondList();
+        }
+
+        function renderUserInputs() {
+            const userInfoDiv = document.getElementById('user-info');
+            userInfoDiv.innerHTML = '';
+            games[selectedGame].inputs.forEach(input => {
+                userInfoDiv.innerHTML += `
+                    <div class="input-group">
+                        <label for="${input.id}">${input.label}</label>
+                        <input type="text" id="${input.id}" placeholder="${input.placeholder}">
+                    </div>
+                `;
+            });
+            userInfoDiv.innerHTML += `
+                <div class="input-group">
+                    <label for="whatsapp-number">Nomor WhatsApp</label>
+                    <input type="tel" id="whatsapp-number" placeholder="Contoh: 081234567890">
+                </div>
+            `;
+        }
+        
+        function renderDiamondList() {
+            const diamondList = document.getElementById('diamond-list');
+            diamondList.innerHTML = '';
+            games[selectedGame].diamonds.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `${item.dm} <br> <span style="font-size:0.9em;color:#777;">Rp ${item.price}</span>`;
+                li.onclick = () => selectDiamond(index);
+                diamondList.appendChild(li);
+            });
+        }
+        
+        function selectDiamond(index) {
+            selectedDiamond = games[selectedGame].diamonds[index];
+            document.querySelectorAll('#diamond-list li').forEach((li, i) => {
+                li.classList.toggle('selected', i === index);
+            });
+            showStep('step-3');
+            updateSummary();
+            renderPaymentDetails();
+        }
+
+        function updateSummary() {
+            const summaryText = document.getElementById('summary-text');
+            const gameName = games[selectedGame].name;
+            const diamondInfo = selectedDiamond.dm;
+            const price = selectedDiamond.price;
+            summaryText.innerHTML = `${diamondInfo} ${gameName} <br> Total: Rp ${price}`;
+        }
+
+        function renderPaymentDetails() {
+            const paymentList = document.getElementById('payment-list');
+            paymentList.innerHTML = '';
+            for (const key in paymentDetails) {
+                const li = document.createElement('li');
+                li.innerText = paymentDetails[key].name;
+                li.setAttribute('data-payment-method', key);
+                li.onclick = () => selectPayment(key);
+                paymentList.appendChild(li);
+            }
+        }
+
+        function selectPayment(paymentMethod) {
+            selectedPayment = paymentMethod;
+            document.querySelectorAll('#payment-list li').forEach(li => {
+                li.classList.toggle('selected', li.dataset.paymentMethod === paymentMethod);
+            });
+
+            const detailsDiv = document.getElementById('payment-details');
+            detailsDiv.innerHTML = '';
+            const details = paymentDetails[paymentMethod];
+
+            if (details.image) {
+                detailsDiv.innerHTML += `<img src="${details.image}" alt="QR Code" class="payment-qr">`;
+            }
+
+            detailsDiv.innerHTML += `<p>${details.details}</p>`;
+        }
+        
+        function showStep(stepId) {
+            document.querySelectorAll('.step-section').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById(stepId).classList.add('active');
+        }
+        
+        function finishOrder() {
+            const userId = document.getElementById(games[selectedGame].inputs[0].id).value;
+            const whatsappNumber = document.getElementById('whatsapp-number').value;
+            const diamondAmount = selectedDiamond.dm;
+            const price = selectedDiamond.price;
+            const paymentMethod = paymentDetails[selectedPayment].name;
+            const zoneId = selectedGame === 'mlbb' ? document.getElementById('mlbb-zone').value : '';
+            
+            if (!userId || !whatsappNumber || !diamondAmount || !paymentMethod) {
+                alert('Silahkan lengkapi semua data terlebih dahulu!');
+                return;
+            }
+
+            let message = `Halo, saya ingin top-up ${diamondAmount} ${games[selectedGame].name}\n`;
+            message += `User ID: ${userId}\n`;
+            if (zoneId) {
+                message += `Zone ID: ${zoneId}\n`;
+            }
+            message += `Total Harga: Rp${price}\n`;
+            message += `Metode Pembayaran: ${paymentMethod}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/6285664925502?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
